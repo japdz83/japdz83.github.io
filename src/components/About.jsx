@@ -1,166 +1,107 @@
 import React from "react";
-import { Button, Card, makeStyles, Typography } from "@material-ui/core";
-import Grid from "@material-ui/core/Grid";
+import { Link } from "react-scroll";
 
-import aboutImg from "../img/Japdz_doble-exposure.jpg";
-import pdf from "../img/CV-JohanPrado.pdf";
-import DownloadOutline from "./icons/DownloadOutline";
+const HIGHLIGHTS = [
+	{
+		label: "Formación",
+		value: "Ingeniería Informática & Diseño Digital",
+	},
+	{
+		label: "Enfoque",
+		value: "Interfaces claras, rápidas y escalables",
+	},
+	{
+		label: "Metodología",
+		value: "Arquitectura modular y cuidado del detalle UI",
+	},
+];
 
-const UserCircleSvg = ({ className }) => (
-	<svg
-		className={className}
-		viewBox='0 0 24 24'
-		fill='currentColor'
-		aria-hidden='true'
-	>
-		<path d='M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 4a3.5 3.5 0 1 1-3.5 3.5A3.5 3.5 0 0 1 12 6zm0 14a7.96 7.96 0 0 1-5.32-2.04 5.95 5.95 0 0 1 10.64 0A7.96 7.96 0 0 1 12 20z' />
-	</svg>
-);
-
-const About = ({ title, dark, id }) => {
-	const classes = useStyles();
+const About = ({ id }) => {
 	return (
-		<div className={`${classes.section} ${dark && classes.sectiondark}`}>
-			<div className={classes.sectioncontent} id={id}>
-				<Card className={classes.paper}>
-					<Grid container spacing={3}>
-						<Grid item xs={12} sm={12} md={6}>
-							<UserCircleSvg className={classes.iconColor} />
-							<Typography
-								variant='h3'
-								className={classes.aboutTitle}
-							>
-								{title}
-							</Typography>
-							<div className={classes.aboutText}>
-								Hola gusto en saludarte, soy diseñador gráfico
-								con más de 9 años de experiencia, dedicado al
-								diseño personalizado, pero mi gusto y pasión por
-								la tecnología me llevo al Desarrollo Web con más
-								de 4 años de experiencia con dominio en las
-								tecnologías: Html 5, Css 3, Javascript,
-								desarrollo web responsivo, entre otros, toda mi
-								vida ligado al mundo del arte y la tecnología.
-								Actualmente colaboro con Startups y Agencias a
-								los que ofrezco un servicio de calidad en el
-								diseño y desarrollo de páginas web.
-							</div>
+		<section
+			id={id}
+			className="relative border-t border-brand-light/10 bg-brand-deep py-20 sm:py-24"
+		>
+			<div className="mx-auto max-w-6xl px-4 sm:px-6">
+				<div className="mb-12 max-w-2xl">
+					<span className="inline-block rounded-full border border-brand-light/25 bg-brand/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-brand-light uppercase">
+						Sobre Mí
+					</span>
+					<h2 className="mt-4 text-3xl font-extrabold text-slate-100 sm:text-4xl">
+						Diseño visual con{" "}
+						<span className="bg-linear-to-r from-brand-light to-brand bg-clip-text text-transparent">
+							criterio de ingeniería
+						</span>
+					</h2>
+				</div>
 
-							<a
-								href={pdf}
-								download
-								className={classes.descargarcv}
-								style={{
-									display: "inline-flex",
-									alignItems: "center",
-									gap: "8px",
-									textDecoration: "none",
-								}}
+				<div className="grid gap-8 lg:grid-cols-12">
+					{/* Columna principal */}
+					<div className="rounded-2xl border border-brand-light/15 bg-brand-surface p-7 shadow-xl shadow-black/30 sm:p-9 lg:col-span-7">
+						<p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+							Soy{" "}
+							<strong className="font-semibold text-slate-100">
+								Johan Prado
+							</strong>
+							, desarrollador web y diseñador UI. A lo largo de más de 7 años en
+							diseño digital y más de 4 años desarrollando aplicaciones y sitios
+							web, he aprendido a unir estética, jerarquía visual y código
+							limpio en cada entrega.
+						</p>
+
+						<p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+							Me gusta construir soluciones a medida donde cada componente tenga
+							un propósito claro, buena respuesta en pantallas móviles y una
+							experiencia fluida tanto para el usuario final como para quien
+							mantiene el proyecto.
+						</p>
+
+						<div className="mt-7 flex flex-wrap items-center gap-4">
+							<Link
+								to="skill"
+								spy={true}
+								smooth={true}
+								duration={800}
+								offset={-80}
+								className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-light hover:text-brand-deep"
 							>
-								<DownloadOutline
-									className={classes.iconDownload}
-								/>
-								<span>Descargar CV</span>
-							</a>
-						</Grid>
-						<Grid item xs={12} sm={12} md={6}>
-							<img
-								className={classes.imgAbout}
-								src={aboutImg}
-								alt='About IMG'
-							/>
-						</Grid>
-					</Grid>
-				</Card>
+								<span>Ver Habilidades</span>
+								<span aria-hidden="true">↓</span>
+							</Link>
+
+							<Link
+								to="contact"
+								spy={true}
+								smooth={true}
+								duration={800}
+								offset={-80}
+								className="cursor-pointer rounded-xl border border-brand-light/25 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-brand-light hover:text-brand-light"
+							>
+								Hablemos de tu proyecto
+							</Link>
+						</div>
+					</div>
+
+					{/* Columna lateral de pilares */}
+					<div className="flex flex-col justify-between gap-4 lg:col-span-5">
+						{HIGHLIGHTS.map(({ label, value }) => (
+							<div
+								key={label}
+								className="rounded-2xl border border-brand-light/15 bg-brand-surface/80 p-5 transition hover:border-brand-light/40 hover:bg-brand-surface-hover"
+							>
+								<p className="text-xs font-semibold tracking-wider text-brand-light uppercase">
+									{label}
+								</p>
+								<p className="mt-1.5 font-heading text-lg font-bold text-slate-100">
+									{value}
+								</p>
+							</div>
+						))}
+					</div>
+				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
-
-const useStyles = makeStyles((theme) => ({
-	section: {
-		minHeight: "100vh",
-		paddingTop: "50px",
-		padding: "50px 20px",
-		[theme.breakpoints.down("sm", "md")]: {
-			padding: "50px 0px",
-		},
-	},
-	sectiondark: {
-		background: "#000d20",
-		color: "#fff",
-	},
-	sectioncontent: {
-		maxWidth: "70vw",
-		margin: "0 auto",
-		[theme.breakpoints.down("sm", "md")]: {
-			maxWidth: "90vw",
-		},
-	},
-	paper: {
-		padding: "50px",
-		textAlign: "center",
-		color: theme.palette.text.secondary,
-		backgroundColor: "#fff",
-	},
-	imgAbout: {
-		[theme.breakpoints.down("sm")]: {
-			maxWidth: "100%",
-			padding: "0px",
-		},
-		margin: "0 auto",
-		padding: "0px 30px",
-		borderRadius: "5px",
-		maxWidth: "100%",
-		height: "auto",
-	},
-	iconColor: {
-		color: "#009fe3",
-		width: "100px",
-		height: "100px",
-		marginTop: "20px",
-		marginBottom: "30px",
-	},
-	aboutTitle: {
-		color: "#000d20",
-		margin: "15px auto",
-		fontWeight: "bold",
-	},
-	aboutText: {
-		[theme.breakpoints.down("sm", "md")]: {
-			padding: "15px 0px",
-			textAlign: "center",
-			margin: "0px auto",
-		},
-		margin: "20px auto",
-		maxWidth: "80%",
-		textAlign: "justify",
-		padding: "15px 0px",
-		fontSize: "16px",
-		fontWeight: "500",
-	},
-	descargarcv: {
-		position: "relative",
-		backgroundColor: "#009fe3",
-		padding: "10px 20px",
-		cursor: "pointer",
-		left: "0",
-		color: "#fff",
-		"&:hover": {
-			backgroundColor: "#0070a0 ",
-			color: "#fff ",
-		},
-		"& a": {
-			color: "#fff ",
-			textDecoration: "none",
-		},
-	},
-	iconDownload: {
-		color: "#fff",
-		border: "#fff",
-		width: "25px",
-		height: "25px",
-	},
-}));
 
 export default About;

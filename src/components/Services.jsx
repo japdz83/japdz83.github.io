@@ -1,164 +1,133 @@
 import React from "react";
-import { Container, Grid, makeStyles, Typography } from "@material-ui/core";
-import BrushOutline from "./icons/BrushOutline";
+import { Link } from "react-scroll";
 
-const LaptopSvg = ({ className }) => (
-	<svg
-		className={className}
-		viewBox='0 0 24 24'
-		fill='currentColor'
-		aria-hidden='true'
-	>
-		<path d='M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z' />
-	</svg>
-);
+const SERVICES = [
+	{
+		badge: "01 · UI & Producto",
+		title: "Diseño de Interfaces (UI/UX)",
+		description:
+			"Interfaces claras, coherentes y pensadas para que el usuario entienda y actúe sin fricción en escritorio y móvil.",
+		points: [
+			"Sistemas de diseño y componentes reutilizables",
+			"Jerarquía visual, tipografía y paletas con buen contraste",
+			"Prototipos y layouts orientados a conversión",
+		],
+	},
+	{
+		badge: "02 · Web Apps & Sitios",
+		title: "Desarrollo Web Front-End",
+		description:
+			"Construcción de sitios y aplicaciones web rápidas, responsivas y mantenibles con React, Vite y Tailwind CSS.",
+		points: [
+			"Arquitectura modular de componentes y estados",
+			"Animaciones sutiles y scroll fluido",
+			"Optimización de carga y adaptabilidad a cualquier pantalla",
+		],
+	},
+	{
+		badge: "03 · Soluciones a Medida",
+		title: "Webs Corporativas & E-Commerce",
+		description:
+			"Presencia digital profesional para marcas y negocios, desde landing pages hasta tiendas o paneles con integración de datos.",
+		points: [
+			"Sitios institucionales, portafolios y catálogos",
+			"Integración con APIs, bases de datos o CMS",
+			"Entrega lista para desplegar y escalar",
+		],
+	},
+];
 
-const SettingsSvg = ({ className }) => (
-	<svg
-		className={className}
-		viewBox='0 0 24 24'
-		fill='currentColor'
-		aria-hidden='true'
-	>
-		<path d='M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z' />
-	</svg>
-);
-
-const Services = ({ title, dark, id }) => {
-	const classes = useStyles();
+const Services = ({ id }) => {
 	return (
-		<div className={`${classes.section} ${dark && classes.sectiondark}`}>
-			<div className={classes.sectioncontent} id={id}>
-				<Container>
-					<Typography className={classes.title} variant='h3'>
-						{title}{" "}
-					</Typography>
-					<div className={classes.textIntro}>
-						<p>
-							Realizo proyectos de múltiples aspectos, te brindo
-							mucho más que una plataforma, trabajo junto a ti, y
-							te doy todos los recursos necesarios para que tu
-							negocio crezca y se desarrolle. Echa un vistazo aquí
-							debajo a los servicios que ofrezco, con los que
-							puedo ayudarte.
+		<section
+			id={id}
+			className="relative border-t border-brand-light/10 bg-brand-deep py-20 sm:py-24"
+		>
+			<div className="mx-auto max-w-6xl px-4 sm:px-6">
+				<div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+					<div className="max-w-2xl">
+						<span className="inline-block rounded-full border border-brand-light/25 bg-brand/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-brand-light uppercase">
+							Servicios
+						</span>
+						<h2 className="mt-4 text-3xl font-extrabold text-slate-100 sm:text-4xl">
+							Cómo puedo ayudar a{" "}
+							<span className="bg-linear-to-r from-brand-light to-brand bg-clip-text text-transparent">
+								impulsar tu proyecto
+							</span>
+						</h2>
+						<p className="mt-3 text-sm text-slate-400 sm:text-base">
+							Soluciones web enfocadas en estética cuidada, buen rendimiento y
+							código limpio que puedas mantener y ampliar con el tiempo.
 						</p>
 					</div>
 
-					<Grid container spacing={3}>
-						<Grid item xs={12} sm={12} md={4}>
-							<div className='card-container'>
-								<div className='card'>
-									<div className='card--display'>
-										<BrushOutline
-											className={classes.iconService}
-										/>
-										<h2>Diseño</h2>
-									</div>
-									<div className='card--hover'>
-										<h2>Diseño</h2>
-										<p>
-											La cara de su empresa es su carta
-											más fuerte es por eso que trabajo en
-											la identidad corporativa de su
-											empresa potenciando la marca. Desde
-											la creación de un logotipo acorde a
-											sus necesidades, papeleria básica,
-											banners, flyer, gigantografias,
-											redes sociales, etc.
-										</p>
-									</div>
-									<div className='card--border'></div>
-								</div>
+					<a
+						href="https://wa.me/584129384903?text=Hola%20quiero%20información%20para%20realizar%20un%20proyecto%20que%20tengo%20en%20mente"
+						target="_blank"
+						rel="noreferrer"
+						aria-label="WhatsApp"
+						spy={true}
+						smooth={true}
+						duration={800}
+						offset={-80}
+						className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-brand-light/30 bg-brand-surface px-4 py-2.5 text-sm font-semibold text-brand-light transition hover:border-brand-light hover:bg-brand-surface-hover"
+					>
+						<span>Consultar disponibilidad</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				</div>
+
+				<div className="grid gap-6 md:grid-cols-3">
+					{SERVICES.map(({ badge, title, description, points }) => (
+						<article
+							key={title}
+							className="group flex flex-col justify-between rounded-2xl border border-brand-light/15 bg-brand-surface p-7 shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-light/45 hover:bg-brand-surface-hover"
+						>
+							<div>
+								<span className="inline-block font-mono text-xs font-semibold tracking-wider text-brand-light">
+									{badge}
+								</span>
+
+								<h3 className="mt-3 font-heading text-xl font-bold text-slate-100 transition-colors group-hover:text-brand-light">
+									{title}
+								</h3>
+
+								<p className="mt-3 text-sm leading-relaxed text-slate-400">
+									{description}
+								</p>
+
+								<ul className="mt-6 space-y-2.5 border-t border-brand-light/10 pt-5 text-sm text-slate-300">
+									{points.map((point) => (
+										<li key={point} className="flex items-start gap-2.5">
+											<span
+												aria-hidden="true"
+												className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-light"
+											/>
+											<span>{point}</span>
+										</li>
+									))}
+								</ul>
 							</div>
-						</Grid>
-						<Grid item xs={12} sm={12} md={4}>
-							<div className='card-container'>
-								<div className='card'>
-									<div className='card--display'>
-										<LaptopSvg
-											className={classes.iconService}
-										/>
-										<h2>Desarrollo web</h2>
-									</div>
-									<div className='card--hover'>
-										<h2>Desarrollo web</h2>
-										<p>
-											Trabajo dedicadamente en el Diseño y
-											Desarrollo páginas web
-											personalizadas con un estilo
-											exclusivo y minimalista. Adaptable a
-											dispositivos móviles, que le da
-											frescura al branding de tu empresa a
-											través de una experiencia que marca
-											la diferencia.
-										</p>
-									</div>
-									<div className='card--border'></div>
-								</div>
+
+							<div className="mt-7 pt-2">
+								<Link
+									to="contact"
+									spy={true}
+									smooth={true}
+									duration={800}
+									offset={-80}
+									className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-brand-light transition hover:gap-2.5 hover:text-brand"
+								>
+									<span>Solicitar este servicio</span>
+									<span aria-hidden="true">→</span>
+								</Link>
 							</div>
-						</Grid>
-						<Grid item xs={12} sm={12} md={4}>
-							<div className='card-container'>
-								<div className='card'>
-									<div className='card--display'>
-										<SettingsSvg
-											className={classes.iconService}
-										/>
-										<h2>Progressive web app (PWA)</h2>
-									</div>
-									<div className='card--hover'>
-										<h2>Progressive web app (PWA)</h2>
-										<p>
-											Es importante poder dar una solución
-											tecnológica adecuada a sus
-											necesidades, partiendo del
-											conocimiento de su negocio y
-											procesos internos, hasta llegar a la
-											puesta en funcionamiento en un
-											ambiente productivo.
-										</p>
-									</div>
-									<div className='card--border'></div>
-								</div>
-							</div>
-						</Grid>
-					</Grid>
-				</Container>
+						</article>
+					))}
+				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
-
-const useStyles = makeStyles((theme) => ({
-	section: {
-		minHeight: "100vh",
-		padding: "50px 10px",
-		[theme.breakpoints.down("sm", "md")]: {
-			padding: "50px 0px",
-		},
-	},
-	sectiondark: {
-		background: "#000d20",
-		color: "#fff",
-	},
-	title: {
-		color: "#000d20",
-		margin: "0px auto",
-		marginBottom: "50px",
-		fontWeight: "bold",
-	},
-	textIntro: {
-		marginBottom: "50px",
-		fontSize: "16px",
-		color: "#333",
-		fontWeight: "500",
-	},
-	iconService: {
-		fontSize: "80px",
-		color: "#009fe3",
-		width: "50px",
-		height: "50px",
-	},
-}));
 
 export default Services;
