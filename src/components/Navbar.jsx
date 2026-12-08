@@ -1,199 +1,134 @@
-import React, { useState } from "react";
-import {
-  AppBar,
-  makeStyles,
-  Toolbar,
-  Typography,
-  List,
-  IconButton,
-  Drawer,
-  ListItem,
-  Divider,
-} from "@material-ui/core";
-import { Link, animateScroll as scroll } from "react-scroll";
-
+import React, { useEffect, useState } from "react";
+import { Link } from "react-scroll";
 import logo from "../img/Logo-type-min.png";
-import { InfoTwoTone } from "@material-ui/icons/InfoTwoTone";
-import { EmojiObjectsTwoToneIcon } from "@material-ui/icons/EmojiObjectsTwoTone";
-import { BuildTwoToneIcon } from "@material-ui/icons/BuildTwoTone";
-import { ContactPhoneTwoToneIcon } from "@material-ui/icons/ContactPhoneTwoTone";
-import MenuIcon from "@material-ui/icons/Menu";
-import CancelIcon from "@material-ui/icons/Cancel";
+
+const SmallIcon = ({ symbol }) => (
+	<span aria-hidden='true' style={{ fontSize: "16px", lineHeight: 1 }}>
+		{symbol}
+	</span>
+);
+
+const NAV_LINKS = [
+	{ id: "inicio", text: "Inicio", icon: <SmallIcon symbol='•' /> },
+	{ id: "about", text: "Sobre Mi", icon: <SmallIcon symbol='i' /> },
+	{ id: "skill", text: "Skill", icon: <SmallIcon symbol='*' /> },
+	{ id: "services", text: "Servicios", icon: <SmallIcon symbol='✦' /> },
+	{ id: "work", text: "Portafolio", icon: <SmallIcon symbol='◈' /> },
+	{ id: "contact", text: "Contácto", icon: <SmallIcon symbol='✉' /> },
+];
 
 const Navbar = () => {
-  const links = [
-    {
-      id: "inicio",
-      text: "Inicio",
-      icon: <InfoTwoTone />,
-    },
-    {
-      id: "about",
-      text: "Sobre Mi",
-      icon: <InfoTwoTone />,
-    },
-    {
-      id: "skill",
-      text: "Skill",
-      icon: <EmojiObjectsTwoToneIcon />,
-    },
-    {
-      id: "services",
-      text: "Servicios",
-      icon: <EmojiObjectsTwoToneIcon />,
-    },
-    {
-      id: "work",
-      text: "Portafolio",
-      icon: <BuildTwoToneIcon />,
-    },
-    {
-      id: "contact",
-      text: "Contácto",
-      icon: <ContactPhoneTwoToneIcon />,
-    },
-  ];
+	const [open, setOpen] = useState(false);
 
-  const classes = useStyles();
+	useEffect(() => {
+		if (!open) return undefined;
 
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <AppBar className={classes.root} position="sticky">
-        <Toolbar className={classes.toolbar}>
-          <Typography className={classes.typography}>
-            <Link
-              to={links.id}
-              spy={true}
-              smooth={true}
-              duration={1000}
-              offset={-70}
-              className={classes.link}
-            >
-              <img src={logo} alt="LOGO" className={classes.logo} />
-            </Link>
-          </Typography>
-          <List className={classes.menu}>
-            {links.map(({ id, text }, index) => (
-              <Link
-                key={index}
-                scroll={scroll}
-                to={id}
-                activeClass="active"
-                spy={true}
-                smooth={true}
-                duration={1000}
-                offset={-70}
-                className={classes.link}
-              >
-                {text}
-              </Link>
-            ))}
-          </List>
-          <IconButton
-            className={classes.menubutton}
-            onClick={() => setOpen(true)}
-          >
-            <MenuIcon fontSize="large" />
-          </IconButton>
-        </Toolbar>
-      </AppBar>
-      <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
-        <IconButton
-          className={classes.cancelboton}
-          onClick={() => setOpen(false)}
-        >
-          <CancelIcon fontSize="large" />
-        </IconButton>
-        <Divider />
-        {links.map(({ id, text, icon }, index) => (
-          <Link
-            className={classes.sidebar}
-            key={index}
-            to={id}
-            activeClass="active"
-            spy={true}
-            smooth={true}
-            duration={1000}
-            offset={-70}
-          >
-            <ListItem component="h5">{text}</ListItem>
-          </Link>
-        ))}
-      </Drawer>
-    </>
-  );
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+
+		const handleKeyDown = (event) => {
+			if (event.key === "Escape") {
+				setOpen(false);
+			}
+		};
+
+		window.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			document.body.style.overflow = previousOverflow;
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [open]);
+
+	const closeMenu = () => setOpen(false);
+
+	return (
+		<>
+			<header className='navbar-header'>
+				<Link
+					to='inicio'
+					spy={true}
+					smooth={true}
+					duration={800}
+					offset={-70}
+					onClick={closeMenu}
+					className='navbar-logo-link'
+				>
+					<img src={logo} alt='LOGO' className='navbar-logo-img' />
+				</Link>
+
+				<nav className='navbar-nav' aria-label='Navegación principal'>
+					{NAV_LINKS.map(({ id, text }) => (
+						<Link
+							key={id}
+							to={id}
+							activeClass='active'
+							spy={true}
+							smooth={true}
+							duration={800}
+							offset={-70}
+							className='navbar-link'
+						>
+							{text}
+						</Link>
+					))}
+				</nav>
+
+				<button
+					type='button'
+					onClick={() => setOpen(true)}
+					aria-label='Abrir menú'
+					aria-expanded={open}
+					aria-controls='mobile-drawer'
+					className='navbar-burger-btn'
+				>
+					☰
+				</button>
+			</header>
+
+			<div
+				onClick={closeMenu}
+				aria-hidden='true'
+				className={`navbar-backdrop ${open ? "is-open" : ""}`}
+			/>
+
+			<aside
+				id='mobile-drawer'
+				aria-label='Menú de navegación'
+				className={`navbar-drawer ${open ? "is-open" : ""}`}
+			>
+				<div className='navbar-drawer-header'>
+					<button
+						type='button'
+						onClick={closeMenu}
+						aria-label='Cerrar menú'
+						className='navbar-close-btn'
+					>
+						✕
+					</button>
+				</div>
+
+				<hr className='navbar-drawer-divider' />
+
+				{NAV_LINKS.map(({ id, text, icon }) => (
+					<Link
+						key={id}
+						to={id}
+						activeClass='active'
+						spy={true}
+						smooth={true}
+						duration={800}
+						offset={-70}
+						onClick={closeMenu}
+						className='navbar-drawer-link'
+					>
+						{icon}
+						<span>{text}</span>
+					</Link>
+				))}
+			</aside>
+		</>
+	);
 };
-
-const useStyles = makeStyles((theme) => ({
-  root: {
-    backgroundColor: "#009fe3",
-    color: "#fff",
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 999,
-  },
-  toolbar: {
-    display: "flex",
-    justifyContent: "flex-start",
-    alignItems: "center",
-  },
-  typography: {
-    flexGrow: 1,
-  },
-  logo: {
-    width: "120px",
-    display: "flex",
-    objectFit: "contain",
-    "&:hover": {
-      cursor: "pointer",
-    },
-  },
-  menu: {
-    [theme.breakpoints.down("sm")]: {
-      display: "none",
-    },
-    "& a": {
-      fontSize: "16px",
-      fontWeight: "500",
-      marginLeft: theme.spacing(3),
-      transition: "3.s ease all",
-    },
-    "& a:hover": {
-      cursor: "pointer",
-      borderBottom: "3px solid #fff",
-    },
-  },
-  menubutton: {
-    color: "#fff",
-    display: "none",
-    [theme.breakpoints.down("sm")]: {
-      display: "block",
-    },
-  },
-  cancelboton: {
-    color: "tomato",
-    position: "relative",
-    top: 0,
-    right: -150,
-  },
-  sidebar: {
-    padding: "10px 10px",
-    width: "30vw",
-    color: "#009fe3",
-    [theme.breakpoints.down("sm")]: {
-      width: "50vw",
-    },
-    "& h5": {
-      fontSize: "18px",
-      fontWeight: "bold",
-    },
-    "& h5:hover": {
-      cursor: "pointer",
-      color: "#000d20",
-    },
-  },
-}));
 
 export default Navbar;
