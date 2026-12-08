@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# Portafolio Web — Johan Prado
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sitio web personal y portafolio profesional de **Johan Prado**, Diseñador Gráfico y Desarrollador Front-End. Muestra mi perfil profesional, habilidades técnicas, servicios de diseño/desarrollo web, proyectos destacados y canales de contacto directo.
 
-## Available Scripts
+## Tecnologías principales
 
-In the project directory, you can run:
+- **React 18**
+- **Vite** (entorno de desarrollo y empaquetado para producción)
+- **Material-UI (`@material-ui/core` / `@material-ui/lab`)**
+- **React Scroll** (`react-scroll`) para navegación fluida entre secciones
+- **React Elastic Carousel** (`react-elastic-carousel`) para el carrusel de habilidades
+- **CSS3 personalizado** con diseño responsivo y efectos parallax
 
-### `npm start`
+## Estructura del proyecto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```text
+├── public/                 # Recursos públicos estáticos
+├── src/
+│   ├── components/         # Secciones y componentes de la interfaz
+│   │   ├── icons/          # Íconos SVG personalizados
+│   │   ├── About.jsx       # Sección "Sobre Mí" y descarga de CV
+│   │   ├── Contact.jsx     # Información y enlaces de contacto
+│   │   ├── Experiencia.jsx # Línea de tiempo de experiencia
+│   │   ├── Footer.jsx      # Pie de página
+│   │   ├── Hero.jsx        # Cabecera principal con efecto máquina de escribir
+│   │   ├── MyWork.jsx      # Galería de proyectos / portafolio
+│   │   ├── Navbar.jsx      # Barra de navegación y menú lateral móvil
+│   │   ├── Services.jsx    # Tarjetas de servicios ofrecidos
+│   │   └── Skill.jsx       # Carruseles de herramientas y tecnologías
+│   ├── img/                # Imágenes, logotipos, ilustraciones y CV en PDF
+│   ├── App.css             # Estilos globales, animaciones y media queries
+│   ├── App.jsx             # Componente raíz y composición de secciones
+│   ├── index.css           # Reseteo base y tipografía del body
+│   └── main.jsx            # Punto de entrada de React con Vite
+├── index.html              # Plantilla HTML principal de Vite
+├── package.json            # Dependencias y scripts del proyecto
+└── vite.config.js          # Configuración de Vite
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Instalación y uso local
 
-### `npm test`
+1. Clonar el repositorio:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+    git clone [https://github.com/japdz83/Portafolio.git](https://github.com/japdz83/Portafolio.git)
+    cd Portafolio
 
-### `npm run build`
+2. Instalar dependencias:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+    npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Iniciar el servidor de desarrollo:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+    npm run dev
 
-### `npm run eject`
+La aplicación estará disponible por defecto en http://localhost:5173.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Scripts disponibles
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+    npm run dev — Inicia el servidor de desarrollo de Vite con recarga rápida (HMR).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+    npm run build — Genera la compilación optimizada para producción en la carpeta dist/.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+    npm run preview — Previsualiza localmente la build de producción generada en dist/.
 
-## Learn More
+Contacto
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    Correo: japdz83@gmail.com
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+    LinkedIn: Johan Prado
 
-### Code Splitting
+    GitHub: @japdz83
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
